@@ -1,0 +1,105 @@
+name: "MCP: GitHub action request"
+description: "Formulaire pour demander une action via l'assistant MCP (réduit les erreurs)."
+title: "MCP: <action> - bref résumé"
+labels: ["mcp", "automation"]
+body:
+  - type: dropdown
+    id: action
+    attributes:
+      label: Action
+      description: Choisis l’action à exécuter
+      options:
+        - create_branch
+        - create_or_update_file
+        - push_files
+        - get_file_contents
+        - create_repository
+        - search_repositories
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: owner
+      description: Propriétaire du repo
+      placeholder: M-Tismos
+      value: M-Tismos
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: repo
+      description: Nom du dépôt
+    validations:
+      required: true
+  - type: input
+    id: branch
+    attributes:
+      label: branch
+      description: Requis pour create_or_update_file et push_files; sinon, omettre
+      placeholder: main
+  - type: input
+    id: path
+    attributes:
+      label: path
+      description: Chemin exact avec extension (sensible à la casse)
+      placeholder: chemin/fichier.ext
+  - type: textarea
+    id: content
+    attributes:
+      label: content
+      description: Colle du texte brut. Pour multi-lignes, colle tout tel quel.
+      placeholder: |
+        Votre contenu texte brut...
+  - type: input
+    id: message
+    attributes:
+      label: commit message
+      description: Message de commit clair (ex: docs: add guide)
+  - type: input
+    id: sha
+    attributes:
+      label: sha (si mise à jour)
+      description: SHA du fichier existant (je peux le récupérer si besoin)
+  - type: input
+    id: ref
+    attributes:
+      label: ref (get_file_contents)
+      description: ex: refs/heads/main
+  - type: input
+    id: query
+    attributes:
+      label: query (search_repositories)
+      description: ex: user:M-Tismos keywords
+  - type: input
+    id: sort
+    attributes:
+      label: sort (search_repositories)
+      description: stars|forks|help-wanted-issues|updated
+  - type: dropdown
+    id: order
+    attributes:
+      label: order (search_repositories)
+      options: [desc, asc]
+  - type: input
+    id: perPage
+    attributes:
+      label: perPage (search_repositories)
+      description: 1-100
+  - type: input
+    id: page
+    attributes:
+      label: page
+      description: Numéro de page (>=1)
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Check-list anti-pièges
+      options:
+        - label: owner et repo remplis
+        - label: branch fournie si nécessaire
+        - label: path exact avec extension
+        - label: content en texte brut
+        - label: commit message ajouté
+        - label: sha fourni si mise à jour
